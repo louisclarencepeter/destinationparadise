@@ -21,6 +21,24 @@ export const ALLOWED_ADVISORIES = {
     reason: 'glob <=14.0.1 AbortSignal bypass. Only workbox-build and @sentry/bundler-plugins use it, at build '
       + 'time and without abort signals from user input; the fix is only in glob 14.0.2+.',
   },
+  // Reviewed 17 December 2026. Same build-time-only packages as above (workbox-build,
+  // @sentry/bundler-plugins, eslint); their fixes are in glob 14.0.6+ and minimatch
+  // 11.0.8+, which those packages do not accept yet. Remove together with the two above.
+  'GHSA-qxr8-q827-836c': {
+    severity: 'moderate',
+    reason: 'glob <=14.0.5 ignore patterns lack the braceExpandMax limit. Only workbox-build and '
+      + '@sentry/bundler-plugins use it, on their own build-time patterns, never on user input.',
+  },
+  'GHSA-c6wh-w8c3-cv3g': {
+    severity: 'moderate',
+    reason: 'glob <=14.0.5 absolute ignore pattern bypassed when root/cwd contains braces. Only workbox-build '
+      + 'and @sentry/bundler-plugins use it, at build time in this repository, whose paths have no braces.',
+  },
+  'GHSA-c859-jr93-m5j4': {
+    severity: 'moderate',
+    reason: 'minimatch.escape() output can differ from the literal input. Only eslint, workbox-build and '
+      + '@sentry/bundler-plugins use minimatch, on their own build-time globs; none escape user input.',
+  },
 };
 
 const rank = (severity) => SEVERITY[severity] ?? SEVERITY.critical;
