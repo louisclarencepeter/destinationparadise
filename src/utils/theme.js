@@ -100,7 +100,7 @@ function getNextTimeThemeChangeDelay(now = new Date()) {
   return Math.max(1000, next.getTime() - now.getTime() + 1000);
 }
 
-function addThemeQueryListener(query, callback) {
+export function addMediaQueryListener(query, callback) {
   if (!query) return () => {};
   if (typeof query.addEventListener === 'function') {
     query.addEventListener('change', callback);
@@ -133,8 +133,8 @@ export function watchAutomaticTheme(onThemeChange) {
     scheduleTimeFallback();
   };
 
-  const stopDarkListener = addThemeQueryListener(getThemeQuery(DARK_QUERY), updateTheme);
-  const stopLightListener = addThemeQueryListener(getThemeQuery(LIGHT_QUERY), updateTheme);
+  const stopDarkListener = addMediaQueryListener(getThemeQuery(DARK_QUERY), updateTheme);
+  const stopLightListener = addMediaQueryListener(getThemeQuery(LIGHT_QUERY), updateTheme);
   updateTheme();
 
   return () => {

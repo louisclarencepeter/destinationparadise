@@ -199,7 +199,7 @@
   display: contents;
 }
 .hero__eyebrow {
-  display: inline-flex; align-items: center; gap: .55rem;
+  display: inline-flex; align-items: center;
   font-family: var(--dp-font-sans);
   font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
   color: rgba(255,255,255,.92);
@@ -210,7 +210,7 @@
   border: 1px solid rgba(255,255,255,.25);
   margin-bottom: 0;
 }
-.hero__eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dp-accent); box-shadow: 0 0 0 3px rgba(255,111,97,.3); }
+.hero__eyebrow::before { margin-right: .55rem; content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dp-accent); box-shadow: 0 0 0 3px rgba(255,111,97,.3); }
 
 .hero__title {
   font-family: var(--dp-font-script);

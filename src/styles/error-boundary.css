@@ -80,8 +80,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .8rem;
-  margin-top: 2rem;
+  margin: 1.6rem -.4rem -.4rem;
+}
+
+.error-page__actions > * {
+  margin: .4rem;
 }
 
 .error-page__button {
@@ -148,11 +151,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .6rem .95rem;
-  margin: .75rem auto .7rem;
+  margin: .45rem -.475rem .4rem;
 }
 
 .error-page__contact-list a {
+  margin: .3rem .475rem;
   color: var(--text-soft, var(--dp-secondary));
   font-size: .94rem;
   font-weight: 700;
@@ -213,10 +216,14 @@ html[data-theme="dark"] .error-page {
   }
 
   .error-page__actions {
+    margin-left: 0;
+    margin-right: 0;
     flex-direction: column;
   }
 
   .error-page__button {
+    margin-left: 0;
+    margin-right: 0;
     width: 100%;
   }
 
