@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { Trans, useTranslation } from 'react-i18next';
 import { CONTACT_INFO } from '../constants/contactInfo';
 import { isStoreEnabled } from '../config/featureFlags.js';
+import { addMediaQueryListener } from '../utils/theme.js';
 import SiteSearch, { SearchButton } from './SiteSearch.jsx';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 import CartNavButton from './store/CartNavButton.jsx';
@@ -146,7 +147,7 @@ export default function SiteNav({ theme = 'light', themeMode: _themeMode = 'auto
     };
 
     closeOnDesktop();
-    mediaQuery.addEventListener('change', closeOnDesktop);
+    const stopListening = addMediaQueryListener(mediaQuery, closeOnDesktop);
 
     if (navOpen && mediaQuery.matches) {
       previousBodyOverflow = document.body.style.overflow;
@@ -187,14 +188,12 @@ export default function SiteNav({ theme = 'light', themeMode: _themeMode = 'auto
         window.cancelAnimationFrame(focusTimer);
         document.body.style.overflow = previousBodyOverflow ?? '';
         document.removeEventListener('keydown', handleKey);
-        mediaQuery.removeEventListener('change', closeOnDesktop);
+        stopListening();
         if (trigger instanceof HTMLElement) trigger.focus();
       };
     }
 
-    return () => {
-      mediaQuery.removeEventListener('change', closeOnDesktop);
-    };
+    return stopListening;
   }, [navOpen]);
 
   const isCurrent = (to, end) => (end ? location.pathname === to : location.pathname.startsWith(to));

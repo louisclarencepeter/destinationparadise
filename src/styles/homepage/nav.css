@@ -30,8 +30,15 @@
 
 .nav__menu {
   justify-self: center;
-  display: flex; gap: clamp(.75rem, 1.4vw, 1.25rem); list-style: none; margin: 0; padding: 0;
+  display: flex; list-style: none; margin: 0; padding: 0;
   font-family: var(--dp-font-sans);
+}
+/* Older TV browsers ignore flex gaps. Skip the hidden Home item. */
+@media (min-width: 1281px) {
+  .nav__item:not(.nav__item--desktop-hide) + .nav__item {
+    margin-left: 1rem;
+    margin-left: clamp(.75rem, 1.4vw, 1.25rem);
+  }
 }
 .nav__item a {
   display: inline-flex;
@@ -217,8 +224,12 @@
   .nav__menu {
     flex: 1 1 auto;
     justify-content: center;
-    gap: clamp(.65rem, 1.1vw, 1rem);
     min-width: 0;
+  }
+
+  .nav__item:not(.nav__item--desktop-hide) + .nav__item {
+    margin-left: .75rem;
+    margin-left: clamp(.65rem, 1.1vw, 1rem);
   }
 
   .nav__item a {
