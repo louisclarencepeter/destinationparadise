@@ -29,10 +29,12 @@ export const ALLOWED_ADVISORIES = {
     reason: 'glob <=14.0.5 ignore patterns lack the braceExpandMax limit. Only workbox-build and '
       + '@sentry/bundler-plugins use it, on their own build-time patterns, never on user input.',
   },
-  'GHSA-c6wh-w8c3-cv3g': {
+  // Reviewed 1 January 2027. Same build-time-only glob users; the fix is in glob 15.0.5+,
+  // which workbox-build (^11) and @sentry/bundler-plugins (^13) do not accept yet.
+  'GHSA-ph72-6qx5-m2gq': {
     severity: 'moderate',
-    reason: 'glob <=14.0.5 absolute ignore pattern bypassed when root/cwd contains braces. Only workbox-build '
-      + 'and @sentry/bundler-plugins use it, at build time in this repository, whose paths have no braces.',
+    reason: 'glob <=15.0.4 includeChildMatches:false ignore pattern built from an unescaped directory name. Only '
+      + 'workbox-build and @sentry/bundler-plugins use glob, on their own build-time patterns, never on user input.',
   },
   'GHSA-c859-jr93-m5j4': {
     severity: 'moderate',
