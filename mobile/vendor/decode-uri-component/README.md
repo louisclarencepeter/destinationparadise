@@ -1,11 +1,13 @@
-# decode-uri-component 0.5.0 — CommonJS compatibility
+# decode-uri-component 0.5.1 — CommonJS compatibility
 
-This is the MIT-licensed upstream `decode-uri-component@0.5.0` decoder, vendored
+This is the MIT-licensed upstream `decode-uri-component@0.5.1` decoder, vendored
 for Expo Router 57's `query-string@7.1.3` dependency. Its older decoder is affected
 by [GHSA-vcc3-ghjq-m6fr](https://github.com/advisories/GHSA-vcc3-ghjq-m6fr): malformed
 percent-encoded input can consume excessive CPU while parsing an incoming link.
 
-Upstream 0.5.0 fixes the decoder but exports only ESM. `query-string@7.1.3` expects
+Upstream 0.5.0 fixed that decoder, and 0.5.1 also fixes
+[GHSA-qr28-fpjm-wq7f](https://github.com/advisories/GHSA-qr28-fpjm-wq7f) by decoding each
+percent-encoded run in a single pass. Upstream exports only ESM. `query-string@7.1.3` expects
 `require('decode-uri-component')` to be callable. A direct override to the ESM
 release breaks that contract. This package makes exactly these compatibility changes:
 
@@ -15,18 +17,18 @@ release breaks that contract. This package makes exactly these compatibility cha
 - Adapt the declaration to `export = decodeUriComponent` and set the CommonJS
   package entry. Preserve the upstream MIT license in `LICENSE`.
 
-Source: [upstream v0.5.0](https://github.com/SamVerschueren/decode-uri-component/releases/tag/v0.5.0),
-downloaded from `https://registry.npmjs.org/decode-uri-component/-/decode-uri-component-0.5.0.tgz`
-on 2026-09-05. Tarball integrity:
+Source: upstream v0.5.1,
+downloaded from `https://registry.npmjs.org/decode-uri-component/-/decode-uri-component-0.5.1.tgz`
+on 2027-01-02. Tarball integrity:
 
 ```
-sha512-1BiQVoK8C9gUbQU6NzAtO/tkz2qOFpEObMWpcFvhx4fYnj4Oc5yzaJN/LD36ihkVUdXyh5ZekzX+yM+ty/SrPg==
+sha512-vWHQkXgg2cE3BB4rR0c+PYw9BCQzLoNIRMI7AunIkZst74tw/vpPp7VLoYtsR/cy1f55g3XDWUslfeCZjiZJyA==
 ```
 
 SHA-256 of original `index.js`:
-`9401353df38f8010ad7035fe8d666bce6a4902bc1cff809afc4ab23fa2e0bdaa`.
+`6a86ac891edf15c5efa0841ebb31935e3669d58b98318b57d7b08a4530317cb0`.
 SHA-256 of transformed `index.cjs`:
-`684ba79779327ba789733a3a563050370a928a57eb7dd33d19b346f43b32cbb7`.
+`e82696ecdf0ee2c25bd90169cc7915e552d2ccb82a5006c55bc17aecdb55b919`.
 
 The application's direct `file:vendor/decode-uri-component` dependency and
 `$decode-uri-component` npm override route all transitive consumers here.

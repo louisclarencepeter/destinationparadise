@@ -1,7 +1,7 @@
 {
   "name": "decode-uri-component",
-  "version": "0.5.0",
-  "description": "Upstream 0.5.0 decoder with CommonJS export compatibility for Expo Router",
+  "version": "0.5.1",
+  "description": "Upstream 0.5.1 decoder with CommonJS export compatibility for Expo Router",
   "license": "MIT",
   "repository": "SamVerschueren/decode-uri-component",
   "main": "index.cjs",
